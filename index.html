@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Jump Force LX</title><link rel="icon" href="data:,">
+<style>
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;overflow:hidden;color:#fff;font:600 17px/1.5 "Avenir Next","Trebuchet MS",sans-serif;background:linear-gradient(104deg,#ffb400 0 27%,#fff 27% 27.6%,#5a08c8 27.6% 72.4%,#fff 72.4% 73%,#ff7a00 73%)}
+main{text-align:center;padding:24px}
+h1{margin:0 0 14px;font:italic 900 clamp(46px,13vw,120px)/.86 Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#ffd21f;-webkit-text-stroke:2px #1c0440;text-shadow:5px 5px 0 #1c0440}
+p{display:inline-block;margin:0;padding:8px 16px;background:#1c0440}
+a{color:#ffd21f}
+</style>
+<main><h1>Jump<br>Force LX</h1><p id="say" role="status">Finding the game</p></main>
+<script>
+// link.txt holds the game's address. The Mac that runs the game writes a new one each time it starts.
+const say = document.querySelector('#say'), good = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/, wait = s => new Promise(r => setTimeout(r, s * 1000));
+const read = async (url, o) => { const r = await fetch(url, { cache: 'no-store', ...o }); if (!r.ok) throw 0; const t = (await r.text()).trim(); if (!good.test(t)) throw 0; return t; };
+const find = () => read('https://api.github.com/repos/whereis222/lx/contents/link.txt', { headers: { Accept: 'application/vnd.github.raw+json' } }).catch(() => read('link.txt?' + Date.now()));
+(async () => {
+  for (let i = 0; i < 40; i++) {
+    let to; try { to = await find(); await fetch(to, { mode: 'no-cors', cache: 'no-store' }); location.replace(to + '/' + location.search + location.hash); return; } catch { /* not up yet */ }
+    say.textContent = to ? 'The game is not on yet. This page opens it as soon as it is' : 'Could not look up the game. Trying again'; await wait(15);
+  }
+  say.innerHTML = 'The game is off. <a href="">Try again</a>';
+})();
+</script>
+</html>
