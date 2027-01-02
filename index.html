@@ -10,8 +10,8 @@ a{color:#ffd21f}
 </style>
 <main><h1>Jump<br>Force LX</h1><p id="say" role="status">Finding the game</p></main>
 <script>
-// link.txt holds the game's address. The Mac that runs the game writes a new one each time it starts.
-const say = document.querySelector('#say'), good = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/, wait = s => new Promise(r => setTimeout(r, s * 1000));
+// link.txt holds the game's address. It changes if the game moves.
+const say = document.querySelector('#say'), good = /^https:\/\/([a-z0-9-]+\.trycloudflare\.com|145-241-235-5\.sslip\.io)$/, wait = s => new Promise(r => setTimeout(r, s * 1000));
 const read = async (url, o) => { const r = await fetch(url, { cache: 'no-store', ...o }); if (!r.ok) throw 0; const t = (await r.text()).trim(); if (!good.test(t)) throw 0; return t; };
 const find = () => read('https://api.github.com/repos/whereis222/lx/contents/link.txt', { headers: { Accept: 'application/vnd.github.raw+json' } }).catch(() => read('link.txt?' + Date.now()));
 (async () => {
